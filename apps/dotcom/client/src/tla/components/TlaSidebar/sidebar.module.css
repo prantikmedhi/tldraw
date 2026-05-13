@@ -845,7 +845,21 @@
 .sidebarGroupItem[data-state='open'] {
 	margin-bottom: 12px;
 }
-.sidebarGroupItem:has(.sidebarGroupItemHeader:hover)::after,
+.sidebarGroupItem:has(.sidebarGroupItemHeader:hover)::after {
+	display: block;
+	content: '';
+	position: absolute;
+	top: -2px;
+	left: -4px;
+	right: -4px;
+	bottom: -2px;
+	border-radius: 4px;
+	background-color: var(--tla-color-hover-1);
+	z-index: 0;
+	pointer-events: none;
+	visibility: visible;
+}
+
 .sidebarGroupItem[data-is-empty='true'][data-is-expanded='true'][data-group-index='0']::after,
 .sidebarGroupItem[data-menu-open='true']::after,
 .sidebarGroupItem[data-is-dragging='true']::after {
